@@ -1,0 +1,342 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0a0b;
+  --color-ink-2: #121316;
+  --color-ink-3: #1a1c20;
+  --color-line: #25282e;
+  --color-paper: #eef0f3;
+  --color-fog: #9aa0aa;
+  --color-ash: #646a74;
+  /* Biru elektrik: untuk blok warna besar dan teks besar; teks kecil di atasnya putih. */
+  --color-signal: #2350ff;
+  --color-signal-deep: #1a3bd6;
+  /* Biru muda: untuk teks kecil di atas hitam (kontras 6:1). */
+  --color-bolt: #7b97ff;
+  /* Abu-abu terang ala poster, dengan teks hitam. */
+  --color-mist: #dcdde0;
+  --color-mist-2: #c9cbcf;
+  --color-graphite: #2a2c31;
+
+  --font-display: var(--font-anton), "Anton", sans-serif;
+  --font-tall: var(--font-league), "League Gothic", sans-serif;
+  --font-script: var(--font-pinyon), "Pinyon Script", cursive;
+  /* Tulisan tangan spidol: catatan dan coretan di kanvas proyek */
+  --font-hand: var(--font-caveat), "Caveat", cursive;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-fragment), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  overflow-x: clip;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scrollbar-color: var(--color-signal) var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-signal);
+  border: 3px solid var(--color-ink);
+  border-radius: 999px;
+}
+
+/* Penanda kecil di tiap bagian: "(01) Karya" */
+.index-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-bolt);
+}
+
+/* Aksen tulisan sambung ala poster */
+.script {
+  font-family: var(--font-script);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+/* Titik halftone di atas foto (efek cetak) */
+.halftone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.35) 1px, transparent 1.4px);
+  background-size: 5px 5px;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+
+/* Foto dua warna: hitam putih yang diwarnai biru */
+.duotone {
+  filter: grayscale(1) contrast(1.15) brightness(0.95);
+}
+.duotone-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(160deg, rgba(35, 80, 255, 0.55), rgba(10, 10, 12, 0.35));
+  mix-blend-mode: color;
+}
+
+/* Teks raksasa berbingkai (hantu) di latar */
+.ghost {
+  color: transparent;
+  -webkit-text-stroke: 2px currentColor;
+}
+
+.display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+}
+
+/* Lenis (scroll halus) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Teks bergulir saat disorot (lihat RollText) */
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: top;
+}
+.roll-ch {
+  display: inline-flex;
+  flex-direction: column;
+  height: 1.08em;
+  line-height: 1.08em;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.roll-ch > span:last-child {
+  color: var(--roll-to, currentColor);
+}
+.roll-group:hover .roll-ch,
+.roll-group:focus-visible .roll-ch {
+  transform: translateY(-1.08em);
+}
+
+/* Butiran film halus di atas seluruh halaman */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(4) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .grain::after {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Ubin logo di hero mengapung pelan */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  from { transform: translateY(-9px) rotate(-2.5deg); }
+  to { transform: translateY(9px) rotate(2.5deg); }
+}
+
+/* ------------------------------------------------------------------ */
+/* Lembar: tiap bagian naik menumpuk di atas bagian sebelumnya          */
+/* (sudut atas membulat + garis cahaya tipis, sama di semua pembatas)   */
+/* ------------------------------------------------------------------ */
+.sheet {
+  --sheet-r: 28px;
+  margin-top: calc(var(--sheet-r) * -1);
+  /* Hanya sudut atas, supaya sudut bawah tetap bisa diatur lewat kelas utilitas. */
+  border-top-left-radius: var(--sheet-r);
+  border-top-right-radius: var(--sheet-r);
+}
+.sheet-dark {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 -22px 50px rgba(0, 0, 0, 0.4);
+}
+.sheet-light {
+  box-shadow: 0 -22px 50px rgba(0, 0, 0, 0.4);
+}
+@media (min-width: 48rem) {
+  .sheet {
+    --sheet-r: 48px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Karya: panggung tersemat. `--p` (0 → 1) diisi dari gulir.            */
+/* Urutannya: kata judul naik → merapat jadi judul → bola membesar →    */
+/* bola melebar. Tiap langkah punya rentangnya sendiri, jadi kata dan   */
+/* kartu tidak pernah saling menimpa.                                   */
+/* ------------------------------------------------------------------ */
+.karya-stage {
+  --p: 0;
+  --fs: min(19vw, 11svh); /* ukuran huruf judul */
+  --k: 0.6; /* skala judul di akhir */
+  --s0: 0.68; /* skala bola di awal */
+  --lines: 2; /* HP: judul dua baris */
+  --top: 6.6rem; /* tepi atas judul di akhir (di bawah menu + label) */
+  --bot: 5.4rem; /* ruang tombol di bawah */
+  --lh: calc(var(--fs) * 0.86); /* tinggi satu baris kata */
+  --th: calc(var(--lh) * var(--k) * var(--lines)); /* tinggi judul di akhir */
+  --avail: calc(100svh - var(--top) - var(--th) - var(--bot) - 0.75rem); /* tinggi yang tersisa untuk bola */
+  --S: min(var(--avail) * 1.1, 118vw, 760px); /* sisi bola di akhir */
+  --r: calc(var(--S) * 0.4); /* jari-jari tegak (= fill bola di Work.tsx) */
+  --rx1: clamp(var(--r), 40vw, var(--r) * 2.6); /* jari-jari mendatar di akhir: bola melebar mengisi layar */
+  --gy0: calc(var(--lh) + 0.25rem); /* awal: bola turun setengah tinggi blok kata di atasnya */
+  --lift: 0px; /* koreksi: kartu bawah tampak lebih besar (bola condong ke depan), jadi bola dinaikkan sedikit */
+  --gy1: calc((var(--top) + var(--th) + 0.75rem - var(--bot)) / 2 - var(--lift)); /* akhir: bola di tengah ruang yang tersisa */
+  --edge: calc(var(--S) * var(--s0) * 0.44 - var(--gy0)); /* pusat panggung → tepi bawah blok kata */
+  --ty: calc(var(--top) - 50svh); /* pusat panggung → tepi atas judul */
+
+  /* Rentang tiap langkah (0 → 1), lalu dihaluskan (smoothstep) */
+  --a-y: clamp(0, var(--p) / 0.55, 1);
+  --a-x: var(--a-y);
+  --a-g: clamp(0, (var(--p) - 0.25) / 0.75, 1);
+  --a-w: clamp(0, (var(--p) - 0.5) / 0.5, 1);
+  --e-y: calc(var(--a-y) * var(--a-y) * (3 - 2 * var(--a-y)));
+  --e-x: calc(var(--a-x) * var(--a-x) * (3 - 2 * var(--a-x)));
+  --e-g: calc(var(--a-g) * var(--a-g) * (3 - 2 * var(--a-g)));
+  --e-w: calc(var(--a-w) * var(--a-w) * (3 - 2 * var(--a-w)));
+}
+.karya-globe {
+  /* Dibaca Globe.tsx: jari-jari mendatar dan skala kartu */
+  --globe-rx: calc(var(--r) + var(--e-w) * (var(--rx1) - var(--r)));
+  --globe-item: calc(1 + var(--e-w) * 0.3);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(var(--S), 100% - 2rem);
+  height: var(--S);
+  translate: -50% -50%;
+  transform: translateY(calc(var(--gy0) + var(--e-g) * (var(--gy1) - var(--gy0)))) scale(calc(var(--s0) + var(--e-g) * (1 - var(--s0))));
+  will-change: transform;
+}
+.karya-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--globe-rx) * 3.1);
+  height: calc(var(--S) * 1.3);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(35, 80, 255, 0.26), transparent);
+  pointer-events: none;
+}
+.karya-word {
+  position: absolute;
+  font-size: var(--fs);
+  line-height: 0.86;
+  white-space: nowrap;
+  will-change: transform;
+  transform: translate(calc(var(--e-x) * var(--dx)), calc(var(--y0, 0px) + var(--e-y) * var(--dy))) scale(calc(1 - var(--e-y) * (1 - var(--k))));
+}
+/* HP: dua baris besar di atas bola ("Proyek" rata kiri, "Pilihan" rata kanan), lalu mengecil ke tengah atas. */
+.karya-word-l {
+  left: 1rem;
+  bottom: calc(50% + var(--edge) + var(--lh));
+  --dx: calc(50vw - 1rem - 50%);
+  --dy: calc(var(--ty) + var(--lh) * var(--k) * 0.5 + var(--edge) + 150%);
+}
+.karya-word-r {
+  right: 1rem;
+  bottom: calc(50% + var(--edge));
+  --dx: calc(-50vw + 1rem + 50%);
+  --dy: calc(var(--ty) + var(--lh) * var(--k) * 1.5 + var(--edge) + 50%);
+}
+/* Layar lebar: kedua kata mengapit bola di kiri dan kanan, naik dulu, lalu merapat menjadi satu baris judul. */
+@media (min-width: 64rem) {
+  .karya-stage {
+    --fs: clamp(4rem, 8.2vw, 10rem);
+    --k: 0.62;
+    --s0: 0.7;
+    --lines: 1;
+    --S: min(var(--avail) * 1.06, 56vw, 900px);
+    --gy0: 0px;
+    --lift: calc(var(--S) * 0.045);
+    --side: calc(var(--S) * var(--s0) * 0.47 + 1vw); /* pusat panggung → tepi dalam kata */
+    --gap: calc(var(--fs) * var(--k) * 0.12); /* setengah jarak antara dua kata di judul */
+    --a-y: clamp(0, var(--p) / 0.5, 1);
+    --a-x: clamp(0, (var(--p) - 0.4) / 0.4, 1);
+    --a-g: clamp(0, (var(--p) - 0.3) / 0.7, 1);
+  }
+  .karya-word-l,
+  .karya-word-r {
+    top: 50%;
+    bottom: auto;
+    --y0: -50%;
+    --dy: calc(var(--ty) + var(--lh) * var(--k) * 0.5);
+  }
+  .karya-word-l {
+    right: calc(50% + var(--side));
+    left: auto;
+    transform-origin: 100% 50%;
+    --dx: calc(var(--side) - var(--gap));
+  }
+  .karya-word-r {
+    right: auto;
+    left: calc(50% + var(--side));
+    transform-origin: 0% 50%;
+    --dx: calc(var(--gap) - var(--side));
+  }
+}
